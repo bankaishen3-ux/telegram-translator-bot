@@ -1,0 +1,17 @@
+services:
+  deeplx:
+    image: ghcr.io/owo-network/deeplx:latest
+    container_name: deeplx
+    restart: always
+
+  deeplx-bot:
+    image: missuo/deeplx-bot:latest
+    container_name: telegram-translator-bot
+    restart: always
+    depends_on:
+      - deeplx
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - TARGET_LANG=ZH
+      - API_URL=http://deeplx:1188/translate
+      - IGNORE_LANGS=ZH
